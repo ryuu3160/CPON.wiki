@@ -11,7 +11,7 @@ CPONは主に以下の3クラスで構成されます。
 - `GetObjectPtr(name)`：オブジェクトのshared_ptr取得（存在しない場合はnullptr）
 - `WriteToFile(path)`：`.cpon` へ出力(拡張子は任意なものを指定可能)
 - `LoadFromFile(path)`：`.cpon` から読み込み(拡張子は任意なものを指定可能)
-- `WriteToBinaryFile(path)`：`.cponb` へ出力(拡張子は任意なものを指定可能)
+- `WriteToBinaryFile(path)`：`.cponb` へバイナリ出力(拡張子は任意なものを指定可能)
 - `LoadFromBinaryFile(path)`：`.cponb` から読み込み(拡張子は任意なものを指定可能)
 - `GetObjectCount()`：保持しているオブジェクト数
 
