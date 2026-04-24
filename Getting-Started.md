@@ -66,6 +66,42 @@ if (opt) {
 }
 ```
 
-## 4. 生成される.cponの例
+## 4. バイナリ形式の操作 (Binary Operations)
+
+CPONはテキスト形式だけでなく、シリアライズされたバイナリ形式（`.cponb`）をサポートしています。ファイルサイズの削減や、読み込み速度の向上に有効です。
+
+### バイナリファイルへの保存・読み込み
+通常のテキスト形式と同様に、ファイルパスを指定するだけで簡単に扱えます。拡張子は `.cponb` が推奨されます。
+
+```cpp
+cpon data;
+// ... データの構築 ...
+
+// バイナリファイルとして保存
+if (data.WriteToBinaryFile("save_data.cponb")) {
+    // 成功
+}
+
+// バイナリファイルから読み込み
+if (data.LoadFromBinaryFile("save_data.cponb")) {
+    // 成功
+}
+```
+
+### メモリ上でのシリアライズ (Serialize / Deserialize)
+ネットワーク通信やメモリキャッシュなどで、データを直接バイト列として扱いたい場合に便利です。
+
+```cpp
+// cponオブジェクトをバイト配列(std::vector<uint8_t>)に変換
+std::vector<uint8_t> buffer = data.Serialize();
+
+// バイト配列からデータを復元
+cpon newData;
+if (newData.Deserialize(buffer)) {
+    // 復元成功
+}
+```
+
+## 5. 生成される.cponの例
 `.cpon` は「ヘッダ → オブジェクトヘッダ → ブロック群」という構造になります。  
 詳細は [ファイルフォーマット（.cpon）](File-Format) を参照してください。
